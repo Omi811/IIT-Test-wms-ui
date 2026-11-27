@@ -2,11 +2,11 @@
 
 React + TypeScript frontend for the 5×5 Warehouse Management System, paired with the Django REST Framework API.
 
-- **UI Repository:** https://github.com/Omi811/wms-ui
-- **API Repository:** https://github.com/Omi811/wms-api
+- **UI Repository:** https://github.com/Omi811/IIT-Test-wms-ui
+- **API Repository:** https://github.com/Omi811/IIT-Test-wms-api
 - **Design & Architecture:** [DESIGN.md](./DESIGN.md)
 - **AI Usage & Verification:** [AI_USAGE.md](./AI_USAGE.md)
-- **API Setup:** See [wms-api README](https://github.com/Omi811/wms-api/blob/main/README.md)
+- **API Setup:** See [wms-api README](https://github.com/Omi811/IIT-Test-wms-api/blob/main/README.md)
 
 ## Supported Runtime
 - Node.js **20+** (verified on Node.js 24)
