@@ -2,6 +2,9 @@
 
 React + TypeScript frontend for the 5×5 Warehouse Management System, paired with the Django REST Framework API.
 
+- **Live UI:** https://iit-test-wms-ui.pages.dev/
+- **Live Login:** https://iit-test-wms-ui.pages.dev/login
+- **Live API:** https://iit-test-wms-api.onrender.com
 - **UI Repository:** https://github.com/Omi811/IIT-Test-wms-ui
 - **API Repository:** https://github.com/Omi811/IIT-Test-wms-api
 - **Design & Architecture:** [DESIGN.md](./DESIGN.md)
