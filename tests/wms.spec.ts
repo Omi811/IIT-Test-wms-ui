@@ -92,4 +92,48 @@ test.describe("Warehouse Management System E2E", () => {
     await row.getByRole("button", { name: "Remove" }).click();
     await expect(row).toHaveCount(0);
   });
+
+  test("Mobile viewport renders 5x5 warehouse grid without horizontal overflow", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await login(page, TECH_USER, TECH_PASS);
+    await expect(page.getByTestId("cell-A1")).toBeVisible();
+    await expect(page.getByTestId("cell-E5")).toBeVisible();
+
+    const hasOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth
+    );
+    expect(hasOverflow).toBe(false);
+  });
+
+  test("Backend API enforces RBAC and rejects Auditor load attempts", async ({
+    page,
+    request,
+  }) => {
+    const apiBase =
+      process.env.API_BASE_URL ||
+      process.env.VITE_API_BASE_URL ||
+      "http://127.0.0.1:8000";
+
+    const loginRes = await request.post(`${apiBase}/api/auth/login/`, {
+      data: { username: AUDITOR_USER, password: AUDITOR_PASS },
+    });
+    expect(loginRes.ok()).toBeTruthy();
+    const { access } = await loginRes.json();
+
+    const loadRes = await request.post(`${apiBase}/api/warehouse/load/`, {
+      headers: { Authorization: `Bearer ${access}` },
+      data: {
+        pallet_number: "PLT-RBAC-BLOCK",
+        barcode: "000111",
+        item_name: "Blocked Item",
+        quantity: 1,
+        destination: "A3",
+      },
+    });
+    expect(loadRes.status()).toBe(403);
+    // Keep page reference valid for Playwright fixture
+    expect(page).toBeDefined();
+  });
 });

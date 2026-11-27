@@ -45,7 +45,7 @@ npm test
 
 Playwright outputs both console results and a full JSON report to `PLAYWRIGHT_JSON_OUTPUT_FILE` (or `playwright-report.json` by default).
 
-- **Playwright E2E (`npm test`):** 3/3 passed on Chromium (Technician Load/Unload + Shuttle Status, Auditor read-only + 7-day dashboard, Admin user create/remove).
+- **Playwright E2E (`npm test`):** 5/5 passed on Chromium (Technician Load/Unload + Shuttle Status, Auditor read-only + 7-day dashboard, Admin user create/remove, mobile `375×812` layout without overflow, backend RBAC `403` enforcement).
 - **Django API (`python manage.py test`):** 5/5 passed.
 
 ## Known Limitations

@@ -53,6 +53,18 @@ export interface OccupancyDay {
   free_count: number;
 }
 
+export interface MovementLog {
+  id: number;
+  action: "LOAD" | "UNLOAD";
+  pallet_number: string;
+  barcode: string;
+  item_name: string;
+  quantity: number;
+  location_code: string;
+  actor_username: string | null;
+  created_at: string;
+}
+
 export interface AuditorDashboardResponse {
   summary: {
     total_storage: number;
@@ -62,4 +74,5 @@ export interface AuditorDashboardResponse {
   };
   history: OccupancyDay[];
   pallets: Pallet[];
+  movements?: MovementLog[];
 }

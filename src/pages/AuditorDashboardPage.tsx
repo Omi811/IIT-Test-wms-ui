@@ -123,6 +123,70 @@ export function AuditorDashboardPage() {
               </table>
             </div>
           </div>
+
+          {data.movements && (
+            <div className="card">
+              <h2 style={{ marginTop: 0, fontSize: "1.1rem" }}>
+                Recent Movement Audit Trail ({data.movements.length})
+              </h2>
+              <div className="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Action</th>
+                      <th>Location</th>
+                      <th>Pallet #</th>
+                      <th>Item</th>
+                      <th>Qty</th>
+                      <th>Actor</th>
+                      <th>Time</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {data.movements.length === 0 ? (
+                      <tr>
+                        <td colSpan={7}>No movement events recorded yet.</td>
+                      </tr>
+                    ) : (
+                      data.movements.map((m) => (
+                        <tr key={m.id}>
+                          <td>
+                            <span
+                              className="role-badge"
+                              style={{
+                                borderColor:
+                                  m.action === "LOAD"
+                                    ? "var(--green-border)"
+                                    : "var(--red-border)",
+                                color:
+                                  m.action === "LOAD"
+                                    ? "var(--green-text)"
+                                    : "var(--red-text)",
+                              }}
+                            >
+                              {m.action}
+                            </span>
+                          </td>
+                          <td style={{ fontFamily: "var(--mono)" }}>
+                            {m.location_code}
+                          </td>
+                          <td style={{ fontFamily: "var(--mono)" }}>
+                            {m.pallet_number}
+                          </td>
+                          <td>{m.item_name}</td>
+                          <td>{m.quantity}</td>
+                          <td>{m.actor_username || "System"}</td>
+                          <td style={{ fontFamily: "var(--mono)", fontSize: "0.78rem" }}>
+                            {new Date(m.created_at).toLocaleString()}
+                          </td>
+                        </tr>
+                      ))
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
         </>
       )}
     </div>
